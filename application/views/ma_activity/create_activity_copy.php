@@ -1,0 +1,614 @@
+<style>
+    .small-input {
+    width: 80px; 
+}
+        .preview-container {
+            display: inline-block;
+            position: relative;
+            margin: 5px;
+        }
+        .preview-img {
+            width: 100px;
+            height: 100px;
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+        .remove-btn {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+        }
+
+</style>
+<main class="col-10 ">
+    <?=$this->load->view('ma_activity/top_menu');?>
+          <div class="page-body">
+  
+              <div class="page-head">
+        <h2 class="float-start"><?=$this->lang->line('activity') ?></h2>
+                  <div class="float-end"><a class="btns back-btn" href="<?php echo site_url("ma_activity");?>"><i class="lni lni-arrow-left"></i><?=$this->lang->line('back') ?></a></div>
+       
+              </div>
+			 
+               <?php 
+					  if($this->session->flashdata('success_msg')){?>
+					    <div style="color:green"><?php echo $this->session->flashdata('success_msg');?></div><?php  }
+              
+               if($this->session->flashdata('error_msg')){?>
+                 <div style="color:red"><?php echo $this->session->flashdata('error_msg');?></div><?php  }
+                  ?>
+              <div class="page-content">
+           <div class="form-box">
+
+            <form role="form" method="post" enctype="multipart/form-data" action="<?php echo site_url("ma_activity/insert");?>"> 
+    
+                  <div class="row">
+					<div class="col-6">
+                    <div class="mb-3">
+                        <label for="title1" class="form-label"><?=$this->lang->line('title') ?> </label>
+                        <div class="row">
+                            <div class="col">
+                                <input type="text" name="title1" id="title1" class="form-control" placeholder="<?=$this->lang->line('title1') ?>"value="<?php echo set_value('title1'); ?>" data-validation="required" >
+                                <?php echo form_error('title', '<div class="error">', '</div>'); ?>
+                            </div>
+                            <div class="col">
+                                <input type="text" name="title2" id="title2" class="form-control" placeholder="<?=$this->lang->line('title2') ?>" value="<?php echo set_value('title2'); ?>" data-validation="required" >
+                               
+                            </div>
+                        </div>
+                       
+							<?php echo form_error('title', '<div class="error">', '</div>'); ?>
+                    </div>
+                    <div class="mb-3">
+                        <label for="title1" class="form-label"><?=$this->lang->line('category') ?> </label>
+                        <select name="category" class="selectbox"    data-validation="required" onchange="get_select_options('<?php echo site_url('ma_activity/get_options')?>', this.value, 'divSubcategory', 'subcategory');">
+            						<option value=""><?=$this->lang->line('category') ?></option>
+            						<?php foreach($category as $raw){?>
+            						<option value="<?php echo $raw->activity_category_id ;?>">
+            						<?php echo $raw->activity_category_name;?></option>
+            					    <?php } ?>
+            						</select> 
+                       
+                       
+							<?php echo form_error('category', '<div class="error">', '</div>'); ?>
+                    </div> 
+                    
+                      <div class="mb-3">
+                        <label for="title1" class="form-label"><?=$this->lang->line('sub_category') ?></label>
+                        <div id="divSubcategory">
+                        <select name="category" class="selectbox" data-validation="required" >
+            						<option value=""><?=$this->lang->line('sub_category') ?></option>
+            					</select>
+            					</div>
+            					</div>
+                    
+                   
+                          <div class="mb-3">
+                        <label for="featured-image" class="form-label"><?=$this->lang->line('featured_image') ?></label>
+                        <input type="file"   class="form-control"id="featured-image" name="userfile_feature"  data-validation-allowing="jpg, jpeg, png, gif">
+                        <label for="multiple-images" class="form-label ml-3"><?=$this->lang->line('multiple_images') ?></label>
+                       <input type="file" class="form-control" id="multiple-images" name="userfile_multti[]" multiple accept="image/jpeg, image/png, image/gif">
+                       <div id="preview"></div>
+                    </div>
+
+                                 
+                                     
+                     <div class="mb-3">
+							  <label for="select" class="form-label"><?=$this->lang->line('country') ?></label>
+							 <select name="scountry" class="selectbox" data-validation="required" onChange="get_select(this.value, '<?=base_url()?>holiday_package/ajax_get_options/','City',)";>
+            						<option value=""><?=$this->lang->line('country') ?></option>
+            						<?php foreach($cou  as $raw){?>
+            						<option value="<?php echo $raw->co_id;?>">
+            						<?php echo $raw->nicename;?></option>
+            					    <?php } ?>
+            						</select>    
+							  
+						</div>
+					  
+							  <!--<div class="mb-3">-->
+									<!--<label for="select" class="form-label"><?=$this->lang->line('state') ?></label>-->
+							  
+									<!--<div id="txtmsg1">-->
+									<!-- <select name="sstate" class="selectbox" data-validation="required" onChange="active2(this.value)";>-->
+									<!--  <option value="0"><?=$this->lang->line('state') ?></option>-->
+									<!-- </select>-->
+									<!-- </div>-->
+							  <!--</div>-->
+                              <div class="mb-3">
+									<label for="select" class="form-label"><?=$this->lang->line('city') ?></label>
+							  
+									 <div id="divCity">
+									 <select name="scity" class="selectbox" data-validation="required">
+								  <option value="0"><?=$this->lang->line('city') ?></option>
+								  
+
+								 </select>
+							  </div>
+                                    </div>
+                              <div class="mb-3">
+                                    <label for="price" class="form-label"><?=$this->lang->line('location') ?></label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="text" name="location" id="price" class="form-control" placeholder="Location"  value="<?php echo set_value('location'); ?>" data-validation="required" >
+                                        </div>
+                                    
+                                    </div>
+                                    <?=form_error('location', '<div class="error">', '</div>'); ?>
+                                </div>
+                              <div class="row mb-3">
+                                    <div class="col-md-6 d-flex align-items-center">
+                                        <label for="activity_time" class="form-label me-3"><?=$this->lang->line('activity_timings') ?></label>
+                                        <select name="activity_time" id="activity_time" class="selectbox form-select" data-validation="required" style="width: 200px;">
+                                            <option value="">--Select--</option>
+                                            <?php foreach($activity_time_array as $mod) { ?>
+                                            
+                                                <option value="<?=$mod['id']?>" <?php if(set_value('activity_time')==$mod['id']){echo "selected";}?>><?=$mod['type']?></option>
+                                            <?php } ?>
+                                        </select>
+                                        <?php echo form_error('activity_time', '<div class="error">', '</div>'); ?>
+                                    </div>
+                                
+                                    <div class="col-md-6 d-flex align-items-center">
+                                        <label for="price_type" class="form-label me-3"><?=$this->lang->line('price_type') ?></label>
+                                        <select name="price_type" id="price_type" class="selectbox form-select" data-validation="required" style="width: 200px;">
+                                            <option value="">--Select--</option>
+                                            <option value="0" selected><?=$this->lang->line('hourly') ?></option>
+                                            <option value="1"><?=$this->lang->line('daily') ?></option>
+                                        </select>
+                                        <?php echo form_error('price_type', '<div class="error">', '</div>'); ?>
+                                    </div>
+                                </div>
+
+
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="price" class="form-label"><?=$this->lang->line('regular_price_in_amount') ?></label>
+                    <input type="number" name="price" id="price" class="form-control" placeholder="<?=$this->lang->line('regular_price_in_amount') ?>" value="<?php echo set_value('price'); ?>" data-validation="required">
+                    <?php echo form_error('price', '<div class="error">', '</div>'); ?>
+                </div>
+
+    
+        <div class="row">
+            <div class="col">
+                <label for="student_price" class="form-label"><?=$this->lang->line('student_price_in_percentage') ?></label>
+                <input type="number" name="student_price"  id="student_price" class="form-control small-input" placeholder="%" value="<?php echo set_value('student_price'); ?>" data-validation="required">
+                <?php echo form_error('student_price', '<div class="error">', '</div>'); ?>
+            </div>
+
+            <div class="col">
+                <label for="senior_citizen_price" class="form-label"><?=$this->lang->line('seniors_price_in') ?>%</label>
+                <input type="number" name="senior_citizen_price" id="senior_citizen_price" class="form-control small-input" placeholder="%" value="<?php echo set_value('senior_citizen_price'); ?>" data-validation="required">
+                <?php echo form_error('senior_citizen_price', '<div class="error">', '</div>'); ?>
+            </div>
+
+            <div class="col">
+                <label for="special_needs_price" class="form-label"><?=$this->lang->line('special_needs_price_in_percentage') ?></label>
+                <input type="number" name="special_needs_price" id="special_needs_price" class="form-control small-input" placeholder="%" value="<?php echo set_value('special_needs_price'); ?>" data-validation="required">
+                <?php echo form_error('special_needs_price', '<div class="error">', '</div>'); ?>
+           
+            </div>
+        </div>
+</div>
+
+
+
+                                                    <div class="mb-3">
+                                                        <label for="price" class="form-label"><?=$this->lang->line('child_price') ?></label>
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <input type="number" name="child_price" id="child_price" class="form-control" placeholder="<?=$this->lang->line('child_price') ?>"  value="<?php echo set_value('child_price'); ?>" data-validation="required" >
+                                                            </div>                                  
+                                                        </div>
+                                                        <?php echo form_error('child_price', '<div class="error">', '</div>'); ?>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                            <label for="price" class="form-label">Duration</label>
+                                                        <input type="text" name="duration" id="duration" class="form-control" placeholder="Duration"value=" <?=set_value('duration'); ?>" data-validation="required" >
+                                                            <?php echo form_error('duration', '<div class="error">', '</div>'); ?>
+                                                    </div>
+                                    
+                                        </div>
+                                                    
+                                <div class="col-6">
+                                     <div class="mb-3">	
+                          <div class="row">
+                          <div class="col"> 
+                          <label for="name" class="form-label">Latitude</label>     
+                            <input type="text" name="latitude" id="latitude" class="form-control" placeholder="English"value=" <?=set_value('latitude'); ?>" data-validation="required">
+                            <?php echo form_error('latitude', '<div class="error">', '</div>'); ?>   
+               </div> 
+                        
+                      
+                        <div class="col">  
+                          <label for="name" class="form-label">Longitude</label>     
+                            <input type="text" name="longitude" id="longitude" class="form-control" placeholder="English"value=" <?=set_value('longitude'); ?>"data-validation="required" >
+                            <?php echo form_error('longitude', '<div class="error">', '</div>'); ?>    
+                        </div>
+               </div>
+               </div>
+                                    
+                                      <div class="mb-3">
+                                  <label for="select" class="form-label"><?=$this->lang->line('features') ?></label>
+                                     <div class="input-group" id="dynamic-form">
+                                         
+                                    
+                                             <input type="text" name="features_eng[]" placeholder="<?=$this->lang->line('features_eng') ?>"  class="form-control" data-validation="required" >
+                                        <input type="text" name="features_arab[]" placeholder="<?=$this->lang->line('features_arab') ?>"  class="form-control" data-validation="required" >
+                                        <button type="button" class="add-btn">+</button>
+                                       
+                                    </div>
+                                    </div>
+                                  
+  <div class="mb-3">
+                                    <label for="price" class="form-label"><?=$this->lang->line('have_instructor') ?></label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="instructor" id="option1" value="1">
+                                            <label class="form-check-label" for="option1"><?=$this->lang->line('yes') ?></label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="instructor" id="option2" value="0">
+                                            <label class="form-check-label" for="option2"><?=$this->lang->line('no') ?></label>
+                                        </div>
+                                       
+
+                                </div>
+                                
+                                
+                                
+                                  <div class="mb-3">
+                                    <label for="price" class="form-label"><?=$this->lang->line('have_discount') ?></label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="discount_have" id="option1" value="1" onclick="toggleInput('show')">
+                                            <label class="form-check-label" for="option1"><?=$this->lang->line('yes') ?></label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="discount_have" id="option2" value="0" onclick="toggleInput('hide')">
+                                            <label class="form-check-label" for="option2"><?=$this->lang->line('no') ?></label>
+                                        </div>
+                                       
+
+                                </div>
+                                <div class="mb-3">	
+                          <div id="textInputContainer" style="display: none; margin-top: 10px;">
+                                      <label for="name" class="form-label"><?=$this->lang->line('discount_amount') ?></label>     
+                                        <input type="text" name="discount_amt" id="discount_amt" class="form-control" placeholder="Capacity"value=" <?=set_value('discount_amt'); ?>" >
+                                        <?php echo form_error('discount_amt', '<div class="error">', '</div>'); ?> 
+                                        </div>
+                                    </div> 
+                                    
+                                    <div class="mb-3">
+                                  
+                                          <label>Accessible For:</label>
+                                          <?php 
+                                          foreach($accessible_child_adult_array as $array){?>
+                                                 
+                                                <input type="radio" name="accessibility_child" value="<?=$array['id']?>" data-validation="required" > <?=$array['type']?>
+                                         <?php  }
+                                        ?> 
+                                
+    							
+                                       </div> 
+                                       <div class="mb-3">
+                                       <div class="row">
+                                                            <div class="col">
+                                        <label>Child Minimum Age:</label>
+                                                <input type="number" data-validation="required" name="child_min_age" value="<?=set_value('child_min_age')?>" class="form-control small-input">
+                                            </div>
+                                             <div class="col">
+                                                <label>Adult Maximum Age:</label>
+                                                <input type="number" data-validation="required" name="adult_max_age"  value="<?=set_value('adult_max_age')?>"class="form-control small-input">
+                                       
+                                       </div>
+                                       </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="min_persons">Minimum Persons Required:</label>
+                                                        <input type="number"   id="minimum_persons" name="minimum_persons" class="form-control small-input" value="<?=set_value('minimum_persons')?>"  data-validation="required">
+                                            </div>
+                                        
+                               
+                       
+  <div class="mb-3">
+                                    <label for="price" class="form-label"><?=$this->lang->line('maximum_booking_count') ?></label>
+                                   
+                                            <input type="number" name="max_count" id="max_count" class="form-control" placeholder="<?=$this->lang->line('maximum_booking_count') ?>"  value="<?php echo set_value('max_count'); ?>" data-validation="required" >
+                                       
+                                    <?php echo form_error('max_count', '<div class="error">', '</div>'); ?>
+                                </div>
+                                
+                   
+                        </div>
+                         <div class="mb-3">
+                        
+                                <div class="row">
+                                    
+                                    <div class="col">
+                                         <label for="title1" class="form-label"><?=$this->lang->line('address_eng') ?></label>
+                                        <textarea class="form-control"name="address_eng" data-validation="required"><?php echo set_value('address_eng');?></textarea>
+                                    </div>
+                                    <div class="col">
+                                     <label for="title1" class="form-label"><?=$this->lang->line('address_arab') ?></label>
+                                        <textarea class="form-control"name="address_arab" data-validation="required" ><?php echo set_value('address_arab');?></textarea>
+                                    </div>
+                                    <?php echo form_error('address_eng', '<div class="error">', '</div>'); ?>
+                                    <?php echo form_error('address_arab', '<div class="error">', '</div>'); ?>
+                                </div>
+                            </div>
+                        <div class="mb-3">
+                        
+                                <div class="row">
+                                    <div class="col">
+                                         <label for="title1" class="form-label"><?=$this->lang->line('description_eng') ?></label>
+                                        <textarea class="form-control"name="discription1" data-validation="required"><?php echo set_value('discription1');?></textarea>
+                                    </div>
+                                    <div class="col">
+                                     <label for="title1" class="form-label"><?=$this->lang->line('description_arab') ?></label>
+                                        <textarea class="form-control"name="discription2" data-validation="required" ><?php echo set_value('discription2');?></textarea>
+                                    </div>
+                                    <?php echo form_error('discription1', '<div class="error">', '</div>'); ?>
+                                    <?php echo form_error('discription2', '<div class="error">', '</div>'); ?>
+                                </div>
+                            </div>
+                       
+                   
+
+						       <div class="modal-footer">
+							
+								
+							<button type="submit" class="submit-primary"><?=$this->lang->line('save') ?></button></div>
+														
+				</form>
+                  
+
+              </div>
+              </div></div>
+      </main>
+      
+  <script >
+  function toggleInput(action) {
+    const textInputContainer = document.getElementById('textInputContainer');
+    if (action === 'show') {
+        textInputContainer.style.display = 'block';
+    } else {
+        textInputContainer.style.display = 'none';
+    }
+}
+   function get_select_options(url, id, div, type){
+   
+      $.ajax({
+
+        url: url,
+        type: "POST",
+        data: {'pri_id': id, 'type': type},
+        dataType: "html",
+        success: function(response){ 
+          $("#" + div).html(response);
+
+
+        }
+
+      });
+    }
+ function get_select(value,passUrl,temp) { 
+   
+          $.ajax({
+                type: 'post',
+                url: passUrl,
+                dataType:"html",
+                data: {'by_id': value,'temp':temp},
+                success: function(data)
+                {
+                    $("#div"+temp).html('');
+                    //alert('hello');
+                    $("#div"+temp).html(data);
+                }
+            });
+        }
+    // Function to validate the form on submission
+    function validateForm() {
+        // Reset all error messages
+        clearErrors();
+
+        // Flag to track if form is valid
+        let isValid = true;
+
+        // Validate Title (English)
+        let title1 = document.getElementById('title1').value.trim();
+        if (title1 === '') {
+            isValid = false;
+            displayError('title1', 'Title (English) is required.');
+        }
+
+        // Validate Title (Arabic)
+        let title2 = document.getElementById('title2').value.trim();
+        if (title2 === '') {
+            isValid = false;
+            displayError('title2', 'Title (Arabic) is required.');
+        }
+
+        
+        // Validate discription (English)
+        let discription1 = document.getElementById('discription1').value.trim();
+        if (discription1 === '') {
+            isValid = false;
+            displayError('discription1', 'Discription (English) is required.');
+        }
+         // Validate discription (Arabic)
+         let discription2 = document.getElementById('discription2').value.trim();
+        if (discription2 === '') {
+            isValid = false;
+            displayError('discription2', 'Discription (Arabic) is required.');
+        }
+
+        // Validate Cancellation policy (English)
+        let policy1 = document.getElementById('policy1').value.trim();
+                if (policy1 === '') {
+                    isValid = false;
+                    displayError('policy2', 'Cancellation policy (English) is required.');
+                }
+                // Validate discription (Arabic)
+                let policy2 = document.getElementById('policy2').value.trim();
+                if (policy2 === '') {
+                    isValid = false;
+                    displayError('policy2', 'Cancellation policy (Arabic) is required.');
+                }
+
+
+
+        // Validate Featured Image (optional, just an example)
+        let featuredImage = document.getElementById('featured-image').value.trim();
+        if (featuredImage === '') {
+            // isValid = false; // Uncomment if this field is required
+            displayError('featured-image', 'Featured Image is required.');
+        }
+
+        // Validate Multiple Images (optional, just an example)
+        let multipleImage = document.getElementById('multiple-image').value.trim();
+        if (multipleImage === '') {
+            // isValid = false; // Uncomment if this field is required
+            displayError('multiple-image', 'Multiple Images are required.');
+        }
+
+        // Similarly, validate other fields (description, policy, dates, etc.)
+
+        // Example validation for Price
+        let price = document.getElementById('price').value.trim();
+        if (price === '') {
+            isValid = false;
+            displayError('price', 'Price is required.');
+        } else if (isNaN(price)) {
+            isValid = false;
+            displayError('price', 'Price should be a valid number.');
+        }
+
+
+        discription1
+        // Example validation for Starting Date
+        let startDate = document.getElementById('start_dateonly').value.trim();
+        if (startDate === '') {
+            isValid = false;
+            displayError('start_dateonly', 'Starting Date is required.');
+        }
+
+        // Example validation for Ending Date
+        let expiryDate = document.getElementById('expiry_dateonly').value.trim();
+        if (expiryDate === '') {
+            isValid = false;
+            displayError('expiry_dateonly', 'Expiry Date is required.');
+        }
+
+        // If form is valid, allow submission
+        if (isValid) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // Function to display error messages
+    function displayError(fieldId, errorMessage) {
+        let errorSpan = document.createElement('span');
+        errorSpan.className = 'error-message';
+        errorSpan.textContent = errorMessage;
+
+        let fieldDiv = document.getElementById(fieldId).closest('.mb-3');
+        fieldDiv.appendChild(errorSpan);
+    }
+
+    // Function to clear all error messages
+    function clearErrors() {
+        let errorMessages = document.querySelectorAll('.error-message');
+        errorMessages.forEach(function (errorMessage) {
+            errorMessage.remove();
+        });
+    }
+
+
+   
+   
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('dynamic-form');
+
+    form.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-btn')) {
+            addInput(e.target);
+        } else if (e.target.classList.contains('delete-btn')) {
+            deleteInput(e.target);
+        }
+    });
+
+    function addInput(button) {
+        const inputGroup = document.createElement('div');
+        var featuresEnglishPlaceholder = '<?= $this->lang->line('features_eng') ?>';
+        var featuresArabicPlaceholder = '<?= $this->lang->line('features_arab') ?>';
+        inputGroup.className = 'input-group';
+        inputGroup.innerHTML = `
+        <input type="text" name="features_eng[]" placeholder="${featuresEnglishPlaceholder}" class="form-control">
+        <input type="text" name="features_arab[]" placeholder="${featuresArabicPlaceholder}" class="form-control">
+        <button type="button" class="delete-btn">−</button>
+    `;
+        form.appendChild(inputGroup);
+    }
+
+    function deleteInput(button) {
+        button.parentElement.remove();
+    }
+});
+   
+</script>
+<script>
+let selectedFiles = [];
+
+    // Preview Selected Images
+    $("#multiple-images").on("change", function (event) {
+        $.each(event.target.files, function (i, file) {
+            let reader = new FileReader();
+            reader.onload = function (e) {
+                let index = selectedFiles.length; // Index for removal
+                selectedFiles.push(file);
+
+                $("#preview").append(`
+                    <div class="preview-container" data-index="${index}">
+                        <img src="${e.target.result}" class="preview-img">
+                        <button class="remove-btn" data-index="${index}">&times;</button>
+                    </div>
+                `);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+    // Remove File from Preview & Selection
+    $(document).on("click", ".remove-btn", function () {
+        let index = $(this).data("index");
+
+        // Remove from preview
+        $(".preview-container[data-index='" + index + "']").remove();
+
+        // Remove from selectedFiles array
+        selectedFiles.splice(index, 1);
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,171 @@
+
+<main class="col-10 ">
+
+          <div class="page-body">
+  
+              <div class="page-head">
+                  <h2 class="float-start"><?=$this->lang->line('add'); ?> <?=$this->lang->line('famous_place'); ?></h2>
+                  <div class="float-end"><a class="btns back-btn" href="<?php echo site_url("famous_place");?>"><i class="lni lni-arrow-left"></i><?=$this->lang->line('back') ?></a></div>
+       
+              </div>
+              <?php 
+					  if($this->session->flashdata('success_msg')){?>
+					    <div style="color:green"><?php echo $this->session->flashdata('success_msg');?></div><?php  }
+              
+               if($this->session->flashdata('error_msg')){?>
+                 <div style="color:red"><?php echo $this->session->flashdata('error_msg');?></div><?php  }
+                  ?>
+              <form role="form" method="post" enctype="multipart/form-data" action="<?php echo site_url("famous_place/insert");?>" class="form-horizontal">
+                        <div class="page-content">
+                            <div class="form-box">
+                              <div class="row">
+                                <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="title1" class="form-label"> Name </label>
+                       
+                                        <div class="row">
+                            <div class="col">
+                                <input type="text" name="name_eng" id="name_eng" class="form-control" placeholder="English"value="<?=set_value('name_eng'); ?>" data-validation="required">
+                                <?php echo form_error('name_eng', '<div class="error">', '</div>'); ?>
+                            </div>
+                            <div class="col">
+                                <input type="name_arab" name="name_arab" id="title_arab" class="form-control" placeholder="Arabic" value="<?=set_value('name_arab'); ?>" data-validation="required" >
+                                <?php echo form_error('name_arab', '<div class="error">', '</div>'); ?>
+                            </div>
+                        </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="title1" class="form-label"> Area </label>
+                       
+                                        <input type="text" name="area" id="area" class="form-control" placeholder="English"value=" <?=set_value('area') ?>" data-validation="required">
+                                        <?php echo form_error('area', '<div class="error">', '</div>'); ?>
+                                </div>
+                                <div class="mb-3">
+                                   
+							      <label for="select" class="form-label">Type</label>
+                                    <select name="type" class="selectbox" data-validation="required">
+                                            <option value="">Select Type</option>
+                                            <?php foreach($type as $raw){?>
+                                            <option value="<?php echo $raw->fplace_type_id;?>">
+                                            <?php echo $raw->fplace_type_name;?></option>
+                                                <?php } ?>
+            						</select>    
+							  
+						    </div>
+						     <div class="mb-3">
+                                    <label for="title1" class="form-label"> Lattitude </label>
+                       
+                                        <input type="text" name="latti" id="latti" class="form-control" placeholder="English"value=" <?=set_value('latti')  ?>" data-validation="required" >
+                                        <?php echo form_error('latti', '<div class="error">', '</div>'); ?>
+                           
+                                </div>
+                                <div class="mb-3">
+                                    <label for="title1" class="form-label"> Longitude </label>
+                       
+                                        <input type="text" name="lng" id="lng" class="form-control" placeholder="English"value=" <?=set_value('lng') ?>" data-validation="required">
+                                        <?php echo form_error('lng', '<div class="error">', '</div>'); ?>
+                           
+                                </div>
+						    
+						       <div class="mb-3">
+                                   
+                                    <div class="row">
+                                        <div class="col">
+                                              <label for="name" class="form-label">Opening</label>
+                                              <input type="time" id="opening" name="opening"  class="form-control"  value="<?=set_value('opening')?>" data-validation="required">
+                                        <?php echo form_error('opening', '<div class="error">', '</div>'); ?>
+                                        </div>
+                                        <div class="col">  <label for="name" class="form-label">Closing</label>
+                                            <input type="time" id="closing" name="closing" class="form-control" value="<?=set_value('opening')  ?>" data-validation="required">
+                                        <?php echo form_error('closing', '<div class="error">', '</div>'); ?>
+                                        </div>
+                                    </div>
+                       
+							        
+                                </div>
+                               
+                   
+                      
+                      
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Image</label>
+									                  <input type="file" name="userfile" class="form-control" data-validation="required">
+                                  </div>
+                                    <div class="mb-3">
+                          
+                                      <label for="name" class="form-label">Description English</label>
+                                      <textarea  name="description_eng" class="form-control" data-validation="required"><?php echo set_value('description_eng'); ?></textarea>
+									 
+												<?php echo form_error('description_eng', '<div class="error">', '</div>'); ?>
+                                      </div>
+                                  
+                             <div class="mb-3">
+                                      <label for="name" class="form-label">Description Arabic</label>
+                                      <textarea  name="description_arab" class="form-control" data-validation="required"><?php echo set_value('description_arab'); ?></textarea>
+									 
+												<?php echo form_error('description_arab', '<div class="error">', '</div>'); ?>
+                  
+                                  </div>
+                                     
+                                  
+                                  <div class="mb-3">
+                                  <label for="select" class="form-label"><?=$this->lang->line('amenities') ?></label>
+                                     <div class="input-group" id="dynamic-form">
+                                         
+                                    
+                                             <input type="text" name="features_eng[]" placeholder="Enter text"  class="form-control" data-validation="required">
+                                        <input type="text" name="features_arab[]" placeholder="<?=$this->lang->line('amenities') ?>"  class="form-control">
+                                        <button type="button" class="add-btn">+</button>
+                                       
+                                    </div>
+                                    </div>
+
+                          </div>
+
+                          <div class="modal-footer">
+                          
+								<button type="submit" class="submit-primary">Save</button>
+							</div>
+                                      </div>
+                                     
+                                    
+						
+							</form>
+
+              </div>
+              </div></div>
+      </main>
+    </div>
+  
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('dynamic-form');
+
+    form.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-btn')) {
+            addInput(e.target);
+        } else if (e.target.classList.contains('delete-btn')) {
+            deleteInput(e.target);
+        }
+    });
+
+    function addInput(button) {
+        const inputGroup = document.createElement('div');
+        var featuresArabicPlaceholder = '<?= $this->lang->line('features') ?>';
+        inputGroup.className = 'input-group';
+        inputGroup.innerHTML = `
+        <input type="text" name="features_eng[]" placeholder="Enter text" class="form-control">
+        <input type="text" name="features_arab[]" placeholder="${featuresArabicPlaceholder}" class="form-control">
+        <button type="button" class="delete-btn">−</button>
+    `;
+        form.appendChild(inputGroup);
+    }
+
+    function deleteInput(button) {
+        button.parentElement.remove();
+    }
+});
+   
+</script>
+
+

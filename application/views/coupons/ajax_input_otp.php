@@ -1,0 +1,1 @@
+<input type="text" name="code" id="code" class="form-control" placeholder="English"value="<?=set_value('code')?set_value('code'): $created_otp  ?>" >
